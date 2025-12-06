@@ -15,7 +15,6 @@ static char getColorSymbol(char color) {
     return '?';
 }
 
-// ================== 생성자 ==================
 Game::Game()
     : playerHasDrawn(false),
     computerHasDrawn(false) {
@@ -23,7 +22,7 @@ Game::Game()
     dealInitialTiles();
 }
 
-// ================== 덱 초기화 ==================
+// 덱 초기화
 void Game::initDeck() {
     deck.clear();
     for (int i = 0; i <= 11; i++) {
@@ -34,7 +33,7 @@ void Game::initDeck() {
     random_shuffle(deck.begin(), deck.end());
 }
 
-// ================== 초기 패 분배 ==================
+// 초기 패 분배
 void Game::dealInitialTiles() {
     for (int i = 0; i < 4; i++) {
         playerTiles.push_back(deck.back());
@@ -46,7 +45,7 @@ void Game::dealInitialTiles() {
     sort(computerTiles.begin(), computerTiles.end());
 }
 
-// ================== 타일 출력 ==================
+// 타일 출력
 void Game::displayTiles(const vector<Tile>& tiles, bool showAll) {
     int n = static_cast<int>(tiles.size());
 
@@ -65,20 +64,19 @@ void Game::displayTiles(const vector<Tile>& tiles, bool showAll) {
 
         if (visible) {
             if (tile.number < 10) {
-                cout << " " << tile.number << " ";   // " 3 "
+                cout << " " << tile.number << " "; 
             }
             else {
-                cout << " " << tile.number ;          // "10 "
+                cout << " " << tile.number ; 
             }
         }
         else {
-            cout << " ? ";                           // " ? "
+            cout << " ? ";
         }
     }
     cout << "\n";
 }
 
-// ================== 보드 출력 ==================
 void Game::displayBoard() {
     int x = 28;
     int y = 8;
@@ -111,7 +109,7 @@ void Game::displayBoard() {
     std::cout << "\n";
 }
 
-// ================== 게임 종료 여부 ==================
+// 게임 종료 여부
 bool Game::isGameOver() {
     bool playerAllRevealed = true;
     for (const auto& tile : playerTiles) {
@@ -139,7 +137,7 @@ int Game::countHiddenTiles(const vector<Tile>& tiles) {
     return count;
 }
 
-// ================== 타일 선택 커서 ==================
+// 타일 선택 커서
 int Game::selectComputerTileWithCursor() {
     int x = 29;
     int y = 9;
@@ -241,7 +239,7 @@ int Game::selectNumberWithCursor() {
     }
 }
 
-// ================== 플레이어 틀렸을 때: 타일 공개 ==================
+// 플레이어 틀렸을 때: 타일 공개
 void Game::revealLastDrawnTile() {
     COORD line = curPos();
     line.X = 0;
@@ -279,7 +277,7 @@ void Game::revealLastDrawnTile() {
     setPos(line.X, line.Y);
 }
 
-// ================== 플레이어 턴 ==================
+// 플레이어 턴
 void Game::playerTurn() {
     // 덱에서 한 장 뽑기
     if (!deck.empty()) {
@@ -364,7 +362,7 @@ void Game::playerTurn() {
     playerHasDrawn = false;
 }
 
-// ================== 컴퓨터 추측 메시지 ==================
+// AI 추측 메시지
 void Game::showComputerGuessStep(int targetIndex, char colorSym, int guessNumber) {
     COORD line = curPos();
     line.X = 0;
@@ -382,7 +380,7 @@ void Game::showComputerGuessStep(int targetIndex, char colorSym, int guessNumber
     setPos(line.X, line.Y);
 }
 
-// ================== 컴퓨터 틀렸을 때 처리 ==================
+// 틀렸을 때
 void Game::computerWrongReveal() {
     COORD line = curPos();
     line.X = 0;
@@ -421,7 +419,7 @@ void Game::computerWrongReveal() {
     setPos(line.X, line.Y);
 }
 
-// ================== 컴퓨터 턴 ==================
+// AI 턴턴
 void Game::computerTurn() {
     if (!deck.empty()) {
         lastDrawnComputer = deck.back();
@@ -498,7 +496,6 @@ void Game::computerTurn() {
     computerHasDrawn = false;
 }
 
-// ================== 결과 화면 ==================
 bool Game::showResult() {
     cls();
 
@@ -542,7 +539,7 @@ bool Game::showResult() {
     return replay;
 }
 
-// ================== 게임 플레이 루프 ==================
+// 게임 플레이 루프
 void Game::play() {
     while (true) {
         bool playerTurnFlag = true;
@@ -574,4 +571,5 @@ void Game::play() {
         initDeck();
         dealInitialTiles();
     }
+
 }
